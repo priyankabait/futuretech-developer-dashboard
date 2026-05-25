@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FutureTech Developer Dashboard</title>
+
+    <!-- Bootstrap -->
+
+    <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            FutureTech
+        </a>
+
+        <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse"
+             id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#home">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#register">
+
+                        Register
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#dashboard">
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="#github">
+
+                        GitHub Search
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section id="home"
+         class="hero-section">
+
+    <div class="container text-center">
+
+        <h1 class="hero-title">
+
+            FutureTech Developer Dashboard
+
+        </h1>
+
+        <p class="hero-text">
+
+            Secure Authentication,
+            Smart User Management,
+            GitHub Developer Search &
+            Advanced Full Stack Features
+
+        </p>
+
+        <a href="#register">
+
+            <button class="hero-btn">
+
+                Explore Platform
+
+            </button>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     REGISTER SECTION
+========================= -->
+
+<section id="register"
+         class="register-section">
+
+<div class="container form-container">
+
+    <h1>Create Your Account</h1>
+
+    <p class="subtitle">
+
+        Secure Registration System
+
+    </p>
+
+    <!-- FORM -->
+
+    <form
+    action="/submit"
+    method="POST"
+    onsubmit="return validateForm()">
+
+        <!-- NAME -->
+
+        <div class="input-box">
+
+            <label>Full Name</label>
+
+            <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            onkeyup="showGreeting()"
+            required>
+
+            <small id="greeting"></small>
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="input-box">
+
+            <label>Email Address</label>
+
+            <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required>
+
+        </div>
+
+        <!-- PASSWORD -->
+
+        <div class="input-box">
+
+            <label>Password</label>
+
+            <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create strong password"
+            onkeyup="checkPasswordStrength()"
+            required>
+
+            <!-- Strength Meter -->
+
+            <div class="strength-meter">
+
+                <div id="strength-bar"></div>
+
+            </div>
+
+            <small id="strength-text"></small>
+
+        </div>
+
+        <!-- AGE -->
+
+        <div class="input-box">
+
+            <label>Age</label>
+
+            <input
+            type="number"
+            id="age"
+            name="age"
+            placeholder="Enter your age"
+            required>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button type="submit">
+
+            Register Now
+
+        </button>
+
+    </form>
+
+</div>
+
+</section>
+
+<!-- =========================
+     USER DASHBOARD
+========================= -->
+
+<section
+id="dashboard"
+class="api-section">
+
+<div class="container api-container">
+
+    <h1>Smart User Dashboard</h1>
+
+    <p class="subtitle">
+
+        Manage Team Members & API Users
+
+    </p>
+
+    <!-- FORM -->
+
+    <form
+    id="apiForm"
+    onsubmit="return false;">
+
+        <input
+        type="text"
+        id="apiName"
+        placeholder="Enter Name"
+        required>
+
+        <input
+        type="email"
+        id="apiEmail"
+        placeholder="Enter Email"
+        required>
+
+        <button type="submit">
+
+            Add User
+
+        </button>
+
+    </form>
+
+    <!-- USERS -->
+
+    <div id="userList"></div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     GITHUB SEARCH
+========================= -->
+
+<section
+id="github"
+class="api-section">
+
+<div class="container api-container">
+
+    <h1>GitHub Developer Search</h1>
+
+    <p class="subtitle">
+
+        Search Developer Profiles & Coding Stats
+
+    </p>
+
+    <form id="githubForm">
+
+        <input
+        type="text"
+        id="githubUsername"
+        placeholder="Enter GitHub Username"
+        required>
+
+        <button type="submit">
+
+            Search Profile
+
+        </button>
+
+    </form>
+
+    <div id="githubResult"></div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* Greeting */
+
+function showGreeting(){
+
+    let name =
+    document.getElementById("name").value;
+
+    let greeting =
+    document.getElementById("greeting");
+
+    if(name.length > 0){
+
+        greeting.innerHTML =
+        "👋 Welcome, " + name;
+
+    }else{
+
+        greeting.innerHTML = "";
+    }
+}
+
+/* Password Strength */
+
+function checkPasswordStrength(){
+
+    let password =
+    document.getElementById("password").value;
+
+    let strengthBar =
+    document.getElementById("strength-bar");
+
+    let strengthText =
+    document.getElementById("strength-text");
+
+    let strength = 0;
+
+    if(password.length >= 8){
+        strength++;
+    }
+
+    if(/[A-Z]/.test(password)){
+        strength++;
+    }
+
+    if(/[a-z]/.test(password)){
+        strength++;
+    }
+
+    if(/[0-9]/.test(password)){
+        strength++;
+    }
+
+    if(/[^A-Za-z0-9]/.test(password)){
+        strength++;
+    }
+
+    if(strength <= 2){
+
+        strengthBar.style.width = "30%";
+
+        strengthBar.style.background = "red";
+
+        strengthText.innerHTML =
+        "Weak Password";
+
+    }
+
+    else if(strength <= 4){
+
+        strengthBar.style.width = "70%";
+
+        strengthBar.style.background = "orange";
+
+        strengthText.innerHTML =
+        "Medium Password";
+
+    }
+
+    else{
+
+        strengthBar.style.width = "100%";
+
+        strengthBar.style.background = "#22c55e";
+
+        strengthText.innerHTML =
+        "Strong Password";
+    }
+}
+
+/* Final Validation */
+
+function validateForm(){
+
+    let password =
+    document.getElementById("password").value;
+
+    let age =
+    document.getElementById("age").value;
+
+    let strongPassword =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/;
+
+    if(
+        !strongPassword.test(password)
+    ){
+
+        alert(
+        "Password must contain uppercase, lowercase, number and special character"
+        );
+
+        return false;
+    }
+
+    if(age < 18){
+
+        alert(
+        "Age must be 18 or above"
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+/* Smooth Scroll */
+
+document
+.querySelectorAll('a[href^="#"]')
+.forEach(anchor => {
+
+anchor.addEventListener(
+"click",
+
+function(e){
+
+e.preventDefault();
+
+document
+.querySelector(
+this.getAttribute("href")
+)
+.scrollIntoView({
+
+behavior:"smooth"
+
+});
+
+});
+
+});
+
+</script>
+
+<!-- Bootstrap -->
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<!-- External JS -->
+
+<script src="/script.js"></script>
+
+</body>
+</html>
